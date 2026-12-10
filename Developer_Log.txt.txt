@@ -1,0 +1,181 @@
+Candy Run, Sweet Adventure Development Log
+
+December 6 to December 10, 2026
+
+Project Setup, Player Movement and Procedural Track
+
+1. Creating the project
+
+I started working on this project on December 6. The first thing I did was install Unity Hub and Unity 6.7 LTS, along with the Web Build Support module, since the final game needs to be playable in a web browser. I created the project using the Universal 3D template because one of the course requirements is to use the Universal Render Pipeline.
+
+Before I started developing the game, I wanted to make sure everything was configured correctly. I went into Build Profiles, added the Web platform and made it the active platform. I decided to do this early so I could identify any browser compatibility issues during development rather than dealing with them at the end of the project.
+
+I also checked that the color space was set to Linear and changed the Active Input Handling to use the new Input System.
+
+I created two layers called Ground and Player, which I will use to separate the player from the ground when working with physics and collision detection.
+
+To keep the project organized, I created a separate project folder inside Assets, with individual folders for scripts, scenes, input, materials, models, prefabs, textures, shaders and audio.
+
+After switching to the Web platform, Unity displayed a warning about changes to files inside an immutable package. I checked the console and found that the warning was related to Unity package files that had been imported again during the platform switch. It did not appear to affect the project.
+
+2. Version control
+
+Although I started developing the project on December 6, I started using GitHub for version control on December 10.
+
+I used GitHub Desktop to create a private repository for the project. I also selected the Unity gitignore template to prevent unnecessary generated files and folders from being uploaded to GitHub.
+
+The main folders being tracked are Assets, Packages and ProjectSettings. I also made sure that the meta files were included because Unity uses them to maintain references between assets, scripts, prefabs and scenes.
+
+Starting from December 10, I will be committing and pushing my changes to GitHub at the end of each development session. This will help me keep track of my progress and allow me to recover previous versions if something goes wrong during development.
+
+3. Setting up the input controls
+
+I created an Input Actions asset called CandyControls.inputactions and added an action map called Player.
+
+The player currently has four actions.
+
+MoveLeft, A and Left Arrow.
+
+MoveRight, D and Right Arrow.
+
+Jump, Space.
+
+Pause, Escape and P.
+
+I wanted to use actions instead of directly assigning keyboard keys inside the scripts. This makes it easier to change the controls or add support for other input devices later without having to rewrite the movement code.
+
+I also added P as another option for pausing the game because pressing Escape in a fullscreen browser can exit fullscreen instead of pausing the game.
+
+4. Building the game scene
+
+I started with a simple cube as the temporary ground. I made it 7.5 meters wide and 1000 meters long. The width was divided into three lanes, with each lane being 2.5 meters wide.
+
+For the player, I created an empty GameObject and added a Rigidbody and a Capsule Collider. I enabled interpolation and continuous collision detection. I also froze the rotation on all three axes to prevent the player from falling over or rotating unexpectedly.
+
+I created a capsule as a child object of the player to represent the character temporarily. I removed the collider from the child object because the parent already handles the physics and collisions.
+
+The reason I separated the visual object from the parent is that I will eventually replace the capsule with an actual character model. This way I will not have to change the existing physics or movement system when adding the character.
+
+Before writing the movement script, I tested whether the physics were working correctly. I moved the player higher above the ground and entered Play mode. The player fell onto the ground and remained upright, which confirmed that the basic physics setup was working.
+
+5. Developing the player movement
+
+I created a script called PlayerController.cs to handle the movement of the player.
+
+Since the game is an endless runner, the player needs to move forward automatically. I implemented this by applying a constant forward velocity to the Rigidbody rather than directly changing the position of the player.
+
+This allows Unity to handle movement through its physics system while maintaining proper collision detection.
+
+For the lane movement, I created three possible lane positions. When the player presses the left or right movement key, the target lane changes. Instead of immediately moving the player to the next lane, I calculate the sideways velocity based on the distance between the current position and the target position.
+
+This makes the movement between lanes smoother and more natural.
+
+For jumping, I used a physics formula that calculates the required initial velocity based on gravity and the desired jump height. The current jump height is set to 2 meters.
+
+I also implemented a downward raycast to check whether the player is touching the ground. The raycast only checks objects assigned to the Ground layer, which prevents it from detecting the collider of the player.
+
+The input events are handled separately from the physics calculations. When a movement or jump input is received, the script stores the necessary information and processes it during FixedUpdate. This helps keep the movement consistent with the physics system.
+
+6. Developing the camera movement
+
+I created another script called CameraFollow.cs to make the camera follow the player.
+
+At first, I considered making the camera a child of the player, but this would cause the camera to immediately follow every jump and lane change. I wanted the camera movement to feel smoother, so I kept it as a separate GameObject.
+
+The camera updates its position during LateUpdate, after the movement of the player has been processed.
+
+I used an exponential smoothing calculation that takes deltaTime into consideration. This makes the camera movement more consistent across different frame rates.
+
+The forward movement of the camera is not smoothed because I do not want the camera to gradually fall behind the player while running.
+
+7. Testing the first WebGL build
+
+After completing the basic player movement and camera system, I wanted to test whether the game would work properly in a browser.
+
+I checked that the Game scene was included in the build profile and used the Build And Run option in Unity.
+
+I created a separate Builds folder outside the Assets folder to store the Web build.
+
+Unity started a local web server and opened the game in my browser. I tested the lane changes and jumping, and both were working.
+
+During this test, I learned that the game canvas needs to be clicked before it starts receiving keyboard input. I also learned that opening the index.html file directly from the computer does not work properly because of browser security restrictions. The game needs to be served through a web server.
+
+8. Creating the procedural track
+
+One of the requirements for the project is to create a procedural mesh. Instead of continuing to use a large cube as the ground, I decided to generate the track through code.
+
+I created a script called TrackChunk.cs that generates a mesh using vertices, triangles, normals and UV coordinates.
+
+Each track section is 7.5 meters wide and 50 meters long. The mesh contains 84 vertices arranged in a grid, with four vertices across the width and 21 along the length.
+
+The grid contains three columns and 20 rows of rectangular sections. Each section is made from two triangles, resulting in a total of 120 triangles.
+
+I arranged the triangles in clockwise order so Unity correctly identifies the visible side of the mesh.
+
+Since the track is currently flat, all the normals point upwards. These normals will be important when I start working with lighting and materials.
+
+I also generated UV coordinates so textures can repeat every 5 meters along the track. This should allow the textures to connect properly between different track sections without visible interruptions.
+
+I recalculated the tangents and bounds of the mesh to support normal mapping and proper rendering.
+
+The generated mesh is assigned to both the MeshFilter and MeshCollider. This allows the same mesh to be used for rendering and physics.
+
+I had an issue during the initial implementation where the player was falling through the track. After checking the script and the components attached to the track object, I found that the mesh was not being generated correctly.
+
+I replaced the script file, checked the position of the object and made sure it was assigned to the Ground layer. After making these changes, the track appeared and the player was able to run on it.
+
+I also used the Shaded Wireframe view in Unity to inspect the generated mesh and confirm that the vertices and triangles were arranged correctly.
+
+9. Creating the endless track system
+
+After getting the procedural mesh working, I started developing the system that will make the track endless.
+
+I converted the track section into a prefab and created a script called TrackManager.cs.
+
+The TrackManager creates five track sections when the game starts and places them one after another.
+
+When the player passes a track section and it is completely behind the player, the manager moves that section to the front of the track.
+
+Instead of constantly creating and destroying new objects, I am reusing the same five track sections. This technique is known as object pooling.
+
+I decided to use object pooling because the game will run in a browser, where performance and memory management are important. Reusing existing objects reduces unnecessary memory allocations and helps prevent performance issues during gameplay.
+
+This also allows the player to continue running without requiring me to manually create a very long level.
+
+10. Course requirements covered so far
+
+Parent and child hierarchy.
+
+I implemented this by separating the player physics from the visual character. The track sections are also organized as children of the TrackManager.
+
+Movement and deltaTime.
+
+The player movement is handled through Rigidbody physics, while the camera uses deltaTime for consistent smoothing across different frame rates.
+
+Rigidbody physics.
+
+The player uses gravity, velocity, collision detection, interpolation and rotation constraints. The jumping system also uses a physics calculation based on gravity and jump height.
+
+Procedural mesh generation.
+
+The track is generated entirely through code using vertices, triangles, normals, UV coordinates and tangents. The generated mesh is also used for collision detection.
+
+Performance optimization.
+
+I implemented object pooling to reuse track sections instead of repeatedly creating and destroying them.
+
+Linear color space.
+
+The project is configured to use Linear color space through the Unity Player Settings.
+
+New Input System.
+
+The player controls are implemented using an Input Actions asset, allowing multiple keyboard keys to be assigned to the same action.
+
+11. Next steps
+
+The next step is to implement my own cubic Bezier curve calculation. I plan to use this to position candies along curved paths that the player can collect while jumping.
+
+After that, I will start working on candy and obstacle spawning, the scoring system and collision events.
+
+I will also continue testing the game in the browser throughout development to make sure that the new features work correctly in the WebGL build.
