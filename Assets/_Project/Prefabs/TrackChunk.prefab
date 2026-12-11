@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7941021882512234484}
   - component: {fileID: 420823442974739854}
   - component: {fileID: 6357777149866291494}
+  - component: {fileID: 1512483203911715958}
   m_Layer: 3
   m_Name: TrackChunk
   m_TagString: Untagged
@@ -131,3 +132,21 @@ MonoBehaviour:
   widthSegments: 3
   lengthSegments: 20
   uvTileLength: 5
+--- !u!114 &1512483203911715958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7022557833277526261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639d5f3e432f049e1908d3be6a5e5c07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkContent
+  candyPrefab: {fileID: 8593798866863363730, guid: 146216342d8584bff81a06c371cf1c87, type: 3}
+  wallPrefab: {fileID: 3871318185449947779, guid: 0d51fa5a5ff074977af9f291344046bc, type: 3}
+  gumballPrefab: {fileID: 353059786904843217, guid: 32ffe67c15900409280d2ad6e358c9a6, type: 3}
+  candyArcPrefab: {fileID: 6834022099420726566, guid: 098f16c9069ee45e8b64d8819fab871a, type: 3}
+  rowSpacing: 10
+  laneWidth: 2.5

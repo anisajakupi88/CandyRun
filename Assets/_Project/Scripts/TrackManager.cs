@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Keeps a fixed number of track chunks in front of the player.
-// When a chunk is fully behind the player, it is moved to the front (recycled).
+// When a chunk is fully behind the player, it is moved to the front (recycled)
+// and filled with new random candies and obstacles.
 public class TrackManager : MonoBehaviour
 {
     [SerializeField] TrackChunk chunkPrefab;     // the prefab from _Project/Prefabs
@@ -20,6 +21,7 @@ public class TrackManager : MonoBehaviour
         {
             TrackChunk c = Instantiate(chunkPrefab, new Vector3(0f, 0f, nextZ),
                                        Quaternion.identity, transform);
+            c.GetComponent<ChunkContent>().Populate(i == 0);   // first chunk: no obstacles
             chunks.Enqueue(c);
             nextZ += c.Length;
         }
@@ -34,6 +36,7 @@ public class TrackManager : MonoBehaviour
             // Recycle it: move it to the front instead of destroying it.
             chunks.Dequeue();
             oldest.transform.position = new Vector3(0f, 0f, nextZ);
+            oldest.GetComponent<ChunkContent>().Populate(false);  // new random content
             nextZ += oldest.Length;
             chunks.Enqueue(oldest);
         }
