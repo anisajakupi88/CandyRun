@@ -7,6 +7,7 @@ public class ChunkContent : MonoBehaviour
 {
     [Header("Prefabs")]
     [SerializeField] GameObject candyPrefab;      // single candy
+    [SerializeField] GameObject bonusPrefab;      // hologram bonus candy (worth more)
     [SerializeField] GameObject wallPrefab;       // chocolate wall (jump over it)
     [SerializeField] GameObject gumballPrefab;    // rolling gumball
     [SerializeField] GameObject candyArcPrefab;   // Bezier arc of candies
@@ -14,6 +15,7 @@ public class ChunkContent : MonoBehaviour
     [Header("Layout")]
     [SerializeField] float rowSpacing = 10f;      // one row of content every 10 m
     [SerializeField] float laneWidth = 2.5f;
+    [SerializeField, Range(0f, 1f)] float bonusChance = 0.15f;  // chance of a bonus per candy line
 
     Transform content;   // parent of everything spawned, so it is easy to clear
 
@@ -44,9 +46,14 @@ public class ChunkContent : MonoBehaviour
             // remaining 30%: no obstacle in this row
 
             // A short line of 3 candies in one of the other two lanes.
+            // Sometimes the middle one is a hologram bonus candy.
             int candyLane = (obstacleLane + Random.Range(1, 3)) % 3;
+            bool bonus = bonusPrefab != null && Random.value < bonusChance;
             for (int i = 0; i < 3; i++)
-                Spawn(candyPrefab, candyLane, z - 2f + i * 2f, 1f);
+            {
+                GameObject prefab = (bonus && i == 1) ? bonusPrefab : candyPrefab;
+                Spawn(prefab, candyLane, z - 2f + i * 2f, 1f);
+            }
         }
     }
 
