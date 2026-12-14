@@ -72,7 +72,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // Short ray straight down. Only the Ground layer counts.
-    bool IsGrounded() =>
+    public bool IsGrounded() =>
         Physics.Raycast(rb.position, Vector3.down, groundCheckDistance, groundMask);
 
     void OnDrawGizmosSelected()   // draws the ground ray in the Scene view
