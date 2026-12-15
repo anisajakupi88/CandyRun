@@ -34,18 +34,18 @@ BlendTree:
   m_Name: Run
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 6bb356250fd894a0e8089bae17365f16, type: 3}
-    m_Threshold: 0
+    m_Motion: {fileID: -203655887218126122, guid: 3ed35db2b6193493d97844d1f91b2cef, type: 3}
+    m_Threshold: -1
     m_Position: {x: 0, y: 0}
-    m_TimeScale: 0.01
+    m_TimeScale: 1
     m_CycleOffset: 0
     m_DirectBlendParameter: Side
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 3ed35db2b6193493d97844d1f91b2cef, type: 3}
-    m_Threshold: 0.5
+    m_Motion: {fileID: -203655887218126122, guid: 6bb356250fd894a0e8089bae17365f16, type: 3}
+    m_Threshold: 0
     m_Position: {x: 0, y: 0}
-    m_TimeScale: -1
+    m_TimeScale: 1
     m_CycleOffset: 0
     m_DirectBlendParameter: Side
     m_Mirror: 0
@@ -59,9 +59,9 @@ BlendTree:
     m_Mirror: 0
   m_BlendParameter: Side
   m_BlendParameterY: Side
-  m_MinThreshold: 0
+  m_MinThreshold: -1
   m_MaxThreshold: 1
-  m_UseAutomaticThresholds: 1
+  m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
   m_BlendType: 0
 --- !u!91 &9100000
@@ -125,7 +125,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: b3f0dcb1bcf9a433ca3914fddfe7d7f4, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: e99fbf939414c41aca037a6327c8faae, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -258,7 +258,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: e99fbf939414c41aca037a6327c8faae, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: b3f0dcb1bcf9a433ca3914fddfe7d7f4, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

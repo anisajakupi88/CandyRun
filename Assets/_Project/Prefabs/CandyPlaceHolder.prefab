@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3613192969952999501}
@@ -130,8 +130,8 @@ MonoBehaviour:
   spinSpeed: 180
   bobHeight: 0.25
   bobSpeed: 2
-  popDuration: 0.3
-  popRise: 0.8
+  popDuration: 0.25
+  popRise: 1.5
   popScale:
     serializedVersion: 2
     m_Curve:
@@ -145,8 +145,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.3
-      value: 1.6
+      time: 0.29583436
+      value: 1.2038094
       inSlope: 0
       outSlope: 0
       tangentMode: 0
