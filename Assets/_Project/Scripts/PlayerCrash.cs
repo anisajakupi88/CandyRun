@@ -5,18 +5,24 @@ using UnityEngine;
 public class PlayerCrash : MonoBehaviour
 {
     [SerializeField] PlayerController controller;   // turned off when we crash
-    [SerializeField] Animator animator;             // optional: plays the "Die" animation
+    [SerializeField] Animator animator;             // plays the "Die" animation
+    [SerializeField] GameManager gameManager;       // shows the Game Over screen
+    [SerializeField] float gameOverDelay = 1.5f;    // seconds, so the fall animation can play
+
+    bool crashed;
 
     // Collision event: physics calls this when our collider hits a solid (non-trigger) collider.
     void OnCollisionEnter(Collision collision)
     {
-        if (!collision.collider.CompareTag("Obstacle")) return;   // ignore the track etc.
-        if (!controller.enabled) return;                           // already crashed
+        if (crashed || !collision.collider.CompareTag("Obstacle")) return;   // only once, only obstacles
+        crashed = true;
 
-        Debug.Log("Game Over! Hit " + collision.collider.name);
         controller.enabled = false;                                // stop running and steering
         GetComponent<Rigidbody>().linearVelocity = Vector3.zero;   // stop sliding
         if (animator != null) animator.SetTrigger("Die");          // fall-over animation
-        // Part 9 replaces the log with the Game Over screen.
+
+        Invoke(nameof(ShowGameOver), gameOverDelay);               // wait, then show the screen
     }
+
+    void ShowGameOver() => gameManager.GameOver();
 }
