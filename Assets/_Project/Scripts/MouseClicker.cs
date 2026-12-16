@@ -34,6 +34,7 @@ public class MouseClicker : MonoBehaviour
                 if (popEffect != null)
                     Instantiate(popEffect, hit.point, Quaternion.identity);
                 gumball.gameObject.SetActive(false);
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayPop();
                 Debug.Log("Popped a gumball at " + hit.point);
             }
         }

@@ -63,9 +63,12 @@ public class PlayerController : MonoBehaviour
         float targetX = (lane - 1) * laneWidth;
         v.x = Mathf.Clamp((targetX - rb.position.x) * laneSnap, -maxSideSpeed, maxSideSpeed);
 
-        // Jump: from energy, ½mv² = mgh  →  v = √(2gh) reaches exactly jumpHeight.
+        // Jump: from energy, ½mv² = mgh  ->  v = √(2gh) reaches exactly jumpHeight.
         if (jumpRequested && v.y <= 0.1f && IsGrounded())
+        {
             v.y = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayJump();
+        }
         jumpRequested = false;
 
         rb.linearVelocity = v;

@@ -56,6 +56,11 @@ public class Candy : MonoBehaviour
         GetComponent<Collider>().enabled = false;               // can't be collected twice
 
         ScoreManager.Instance.AddPoints(points);
+        if (AudioManager.Instance != null)
+        {
+            if (points > 10) AudioManager.Instance.PlayBonus();   // hologram bonus candy
+            else AudioManager.Instance.PlayPickup();
+        }
         if (burstPrefab != null)
             Instantiate(burstPrefab, transform.position, Quaternion.identity);
         StartCoroutine(Pop());

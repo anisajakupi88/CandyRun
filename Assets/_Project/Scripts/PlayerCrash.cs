@@ -20,6 +20,7 @@ public class PlayerCrash : MonoBehaviour
         controller.enabled = false;                                // stop running and steering
         GetComponent<Rigidbody>().linearVelocity = Vector3.zero;   // stop sliding
         if (animator != null) animator.SetTrigger("Die");          // fall-over animation
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayCrash();
 
         Invoke(nameof(ShowGameOver), gameOverDelay);               // wait, then show the screen
     }

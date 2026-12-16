@@ -87,6 +87,7 @@ public class GameManager : MonoBehaviour
     void ReloadScene()
     {
         Time.timeScale = 1f;   // always unfreeze before loading, or the new scene starts frozen
+        AudioListener.pause = false;   // also unpause the audio (it is global, it survives reloads)
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -107,5 +108,13 @@ public class GameManager : MonoBehaviour
         bool playing = s == State.Playing;
         player.enabled = playing;
         mouseClicker.enabled = playing;
+
+        // Sound: music while playing, everything paused in the pause menu.
+        AudioListener.pause = s == State.Paused;
+        if (AudioManager.Instance != null)
+        {
+            if (playing) AudioManager.Instance.PlayMusic();
+            else if (s != State.Paused) AudioManager.Instance.StopMusic();
+        }
     }
 }
