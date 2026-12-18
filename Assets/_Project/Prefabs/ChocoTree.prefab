@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3384815515904895930}
   - component: {fileID: 4622082108385831396}
   - component: {fileID: 3865526078543873609}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Trunk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 8316354978252164960}
   - component: {fileID: 5015367436840150123}
   - component: {fileID: 4952468704288345460}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 4496545280531491214}
   - component: {fileID: 6503831939155239965}
   - component: {fileID: 1576252895504348932}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Icing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 755687810257343686}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ChocoTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 562179210840890217}
   - component: {fileID: 3744161882059027579}
   - component: {fileID: 2024126234974697582}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cherry
   m_TagString: Untagged
   m_Icon: {fileID: 0}

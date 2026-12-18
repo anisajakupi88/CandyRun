@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6410315890214410400}
   - component: {fileID: 5804372519561992191}
   - component: {fileID: 6103609552738349602}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Frosting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 2488762271224156961}
   - component: {fileID: 7266313950168417613}
   - component: {fileID: 7981636418630095402}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 3482918681475239467}
   - component: {fileID: 6561799469596394500}
   - component: {fileID: 1614664051053490838}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cherry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8091395726709847918}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cupcake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,7 +316,7 @@ GameObject:
   - component: {fileID: 8587677090666501493}
   - component: {fileID: 8211183262320188261}
   - component: {fileID: 4285749801317971163}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FrostingTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}

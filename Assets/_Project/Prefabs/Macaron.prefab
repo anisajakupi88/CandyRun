@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1452519139821034492}
   - component: {fileID: 2752994498385036224}
   - component: {fileID: 6896325493671393678}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TopCookie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 5176126184180278913}
   - component: {fileID: 9028106506589365326}
   - component: {fileID: 739861506896619065}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 430200517060380218}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Macaron
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -225,7 +225,7 @@ GameObject:
   - component: {fileID: 922554292170654387}
   - component: {fileID: 5197630470133129570}
   - component: {fileID: 3905779645426916363}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cream
   m_TagString: Untagged
   m_Icon: {fileID: 0}

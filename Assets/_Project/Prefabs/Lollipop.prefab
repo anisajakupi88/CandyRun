@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3272900754841967824}
   - component: {fileID: 4078051916268250046}
   - component: {fileID: 8408697993494536220}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Center
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 434637617446734671}
   - component: {fileID: 2773676126730448664}
   - component: {fileID: 1753057728795941313}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -213,7 +213,7 @@ GameObject:
   - component: {fileID: 1583424063384755236}
   - component: {fileID: 7722500863950741710}
   - component: {fileID: 1970101101749510257}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -303,7 +303,7 @@ GameObject:
   - component: {fileID: 3809941710348152334}
   - component: {fileID: 1462979179195866760}
   - component: {fileID: 4096886692036134710}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Swirl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3045339490422984501}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Lollipop
   m_TagString: Untagged
   m_Icon: {fileID: 0}

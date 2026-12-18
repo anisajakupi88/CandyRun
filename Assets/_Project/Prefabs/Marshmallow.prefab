@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1066134075430506791}
   - component: {fileID: 4507564635368761858}
   - component: {fileID: 1010709649587571548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Marshmallow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

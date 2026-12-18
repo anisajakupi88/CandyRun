@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1983464460545282241}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CandyCane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 6476034558499050300}
   - component: {fileID: 8911867648186135044}
   - component: {fileID: 967024294652660058}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Stick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
