@@ -1,4 +1,4 @@
-# 🍬 Candy Run – Sweet Adventure
+# Candy Run – Sweet Adventure
 
 A 3D endless runner made in **Unity 6.7 LTS** with the **Universal Render Pipeline (URP)**, built for the **web (WebGL)**.
 A girl runs automatically through a candy world on a three-lane track. Switch lanes, jump over chocolate walls, dodge rolling gumballs and collect as many candies as you can.
